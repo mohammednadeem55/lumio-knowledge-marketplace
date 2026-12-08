@@ -83,3 +83,7 @@ Demo storage key is now `zzazz:v5`, so older demo data is reset once. Everything
 - **Vercel:** `npx vercel --prod` from the project root (build `npm run build`, output `dist`).
 
 Accounts and data are simulated in each visitor's own browser, so nothing is shared between users.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
