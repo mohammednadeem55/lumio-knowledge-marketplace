@@ -1,6 +1,24 @@
-# Lumio marketplace prototype
+# Lumio: an AI-driven content marketplace
 
-A minimal React app covering the P0 creator and buyer flows from the spec, plus a few P1 items.
+Creators sell knowledge (text, links, audio, video, files) and buyers pay once and keep it. Lumio puts generative AI and retrieval-augmented generation (RAG) into both sides of the marketplace, from drafting a listing to asking questions across the whole catalog.
+
+**Live demo:** https://lumio.nadeem-zaid55-20f.workers.dev
+
+> **Prototype note:** accounts, payments and data are simulated in the browser. The retrieval layer is real and runs locally; the "generation" step is simulated so the project needs no API keys. Every AI function is isolated so a real model (for example the Claude API) can replace it without changing the UI. Built with Claude Code.
+
+## AI features
+
+| Feature | What it does |
+| --- | --- |
+| **Ask (chat)** | A ChatGPT / Claude style page where you type what you want done: find content, check earnings, publish drafts, change a price, request a payout. It shows its steps and asks before changing anything. |
+| **RAG answers** | Questions are answered from the marketplace itself. Passages from listing previews, creator bios and reviews (and the full text of content you own) are ranked with BM25, then quoted with numbered citations that link to the source listing. Paid content is never retrieved for people who have not unlocked it. |
+| **Generative co-pilot** | In the editor, describe an idea and it drafts the title, category and free preview. Then edit by instruction: "make the title shorter", "set the price to $12", with undo. |
+| **AI pricing guidance** | The Liquid Pricing Model suggests a price from comparable listings; the AI explains it in plain language. |
+| **Smart search** | The command bar (Cmd/Ctrl+K) turns a sentence like "cheap audio talk under $20" into filters. |
+
+Code: `src/lib/rag.js` (retrieval), `src/lib/assistant.js` (intent and actions), `src/lib/copilot.js` (editor commands), `src/lib/ai.js` (generation stand-ins).
+
+## Run it
 
 ```bash
 npm install
