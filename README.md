@@ -74,13 +74,17 @@ Suggestions never change a price automatically.
 
 Demo storage key is now `zzazz:v5`, so older demo data is reset once. Everything above still runs on the simulated client-side store; the real backend remains the main gap.
 
-## Deploy (free static hosting)
+## Deploy (Cloudflare, free)
 
-`npm run build` produces `dist/`, a static site. `public/_redirects` (Netlify, Cloudflare Pages) and `vercel.json` (Vercel) send every path to `index.html` so routes like `/ask` survive a refresh.
+The app is a static site, deployed to Cloudflare with the `cf` CLI.
 
-- **Netlify:** drag the `dist` folder onto app.netlify.com/drop.
-- **Cloudflare Pages:** Workers & Pages, Create, Pages, Upload assets, drop `dist`.
-- **Vercel:** `npx vercel --prod` from the project root (build `npm run build`, output `dist`).
+```
+npm install
+cf auth login      # once
+npm run deploy     # builds and publishes
+```
+
+`cloudflare.config.ts` names the site and serves `index.html` for unknown paths, so refreshing a route like `/ask` works. Live demo: https://lumio.nadeem-zaid55-20f.workers.dev
 
 Accounts and data are simulated in each visitor's own browser, so nothing is shared between users.
 

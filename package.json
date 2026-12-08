@@ -1,12 +1,13 @@
 {
-  "name": "zzazz-marketplace",
+  "name": "lumio-marketplace",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -14,7 +15,9 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "cf": "^1.0.0-rc.9",
     "vite": "^8.4.2"
   }
 }
